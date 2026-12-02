@@ -1,0 +1,169 @@
+/* =====================================================================
+   ESTILO DO SITE DA NEURON
+   ---------------------------------------------------------------------
+   Visual minimalista: fundo branco, azul-marinho da logo oficial,
+   fontes Questrial (títulos, a mesma da logo) e Inter (textos).
+
+   Para mudar as CORES do site inteiro, edite só o bloco ":root" abaixo.
+   Cada cor tem dois valores: light-dark(MODO_CLARO, MODO_ESCURO).
+   O modo escuro aparece automaticamente para quem usa o celular/PC
+   no tema escuro.
+   ===================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --bg:   light-dark(#ffffff, #0a0f1f);  /* fundo da página */
+  --ink:  light-dark(#0b1533, #e8ecf6);  /* texto principal (azul-marinho da logo) */
+  --mute: light-dark(#5a6378, #9aa3b8);  /* texto secundário, mais apagado */
+  --line: light-dark(#e3e7ef, #1e2740);  /* linhas divisórias e bordas */
+  --acc:  light-dark(#1238b8, #7f9bff);  /* azul de destaque: links, datas */
+  --soft: light-dark(#f4f6fa, #0f1629);  /* fundo suave (reserva) */
+}
+/* Força um tema, se alguém colocar data-theme="light" ou "dark" no <html> */
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark]  { color-scheme: dark; }
+
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3 {
+  font-family: Questrial, Inter, sans-serif;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+p { margin: 0; }
+a { color: var(--acc); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 2px; }
+
+/* Largura máxima do conteúdo e margens laterais */
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(5vw, 16px); }
+
+
+/* ---------- Cabeçalho (barra fixa no topo) ---------- */
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-block: 12px; }
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--ink); text-decoration: none;
+  font: 20px Questrial, sans-serif;
+  margin-right: auto;
+}
+.brand svg { width: 28px; height: 28px; }
+nav { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+nav a { color: var(--mute); text-decoration: none; font-size: 15px; padding: 8px 0; }
+nav a:hover { color: var(--ink); }
+
+
+/* ---------- Abertura (título grande + logo) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px 64px; align-items: center;
+  padding-block: clamp(56px, 9vw, 120px);
+}
+.hero h1 { font-size: clamp(36px, 5vw, 56px); }
+.hero .lead { font-size: 18px; color: var(--mute); margin-top: 20px; max-width: 32em; }
+.where { margin-top: 28px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.where span { color: var(--mute); }
+.mark { color: var(--ink); justify-self: center; width: min(100%, 340px); }
+.mark svg { width: 100%; height: auto; display: block; }
+.mark .pulse { fill: var(--acc); }  /* bolinha animada que percorre a logo */
+
+
+/* ---------- Seções (título à esquerda, conteúdo à direita) ---------- */
+section { border-top: 1px solid var(--line); }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 24px 64px;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.row h2 { font-size: clamp(26px, 3vw, 32px); }
+.body p + p { margin-top: 16px; }
+.body > p { max-width: 40em; }
+
+/* Lista de áreas (Conteúdos, Data Analytics...) */
+.areas {
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.areas li { padding: 16px 16px 0 0; font: 19px Questrial, sans-serif; }
+.areas li span { display: block; font: 13px Inter, sans-serif; color: var(--mute); margin-bottom: 4px; }
+
+/* Lista de eventos */
+.ev { list-style: none; margin: 0; padding: 0; }
+.ev li {
+  display: grid; grid-template-columns: 7em minmax(0, 1fr);
+  gap: 4px 24px; padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ev li:first-child { padding-top: 0; }
+.ev time { font: 17px Questrial, sans-serif; color: var(--acc); white-space: nowrap; }
+.ev h3 { font-size: 20px; }
+.ev p { color: var(--mute); font-size: 15px; margin-top: 4px; }
+
+/* Cartões de posts (Neuron Tips) */
+.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.post {
+  display: block; padding: 20px;
+  border: 1px solid var(--line); border-radius: 12px;
+  text-decoration: none; color: var(--ink);
+  transition: border-color .15s;
+}
+.post:hover { border-color: var(--acc); }
+.post small { display: block; font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+.post b { font: 19px/1.3 Questrial, sans-serif; }
+.more { margin-top: 20px; font-size: 15px; }
+
+/* Contatos */
+.contacts {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+.contacts span { display: block; font-size: 13px; color: var(--mute); }
+.contacts a { overflow-wrap: anywhere; font-size: 17px; }
+
+
+/* ---------- Rodapé ---------- */
+footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px; color: var(--mute); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: center; }
+footer .brand { font-size: 16px; margin: 0; }
+footer .brand svg { width: 22px; height: 22px; }
+
+
+/* ---------- Celular e telas pequenas ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .mark { width: 200px; justify-self: start; grid-row: 1; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .posts, .contacts { grid-template-columns: minmax(0, 1fr); }
+  .ev li { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: 2px 16px; }
+}
+
+/* Quem desativou animações no sistema não vê a bolinha animada */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mark .pulse { display: none; }
+}
