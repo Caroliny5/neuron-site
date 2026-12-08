@@ -169,6 +169,39 @@ footer .brand svg { width: 22px; height: 22px; }
 }
 
 
+/* ---------- História (linha do tempo) ----------
+   Linha vertical à esquerda; cada marco tem uma bolinha, o ano e o texto. */
+.sub { color: var(--mute); margin-top: 12px; font-size: 15px; max-width: 18em; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
+.timeline::before {                      /* a linha */
+  content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px;
+  background: var(--line);
+}
+.timeline::after {                       /* parte da linha que "enche" ao rolar */
+  content: ""; position: absolute; left: 5px; top: 8px; width: 2px;
+  height: var(--progresso, 0%); max-height: calc(100% - 16px);
+  background: var(--acc); transition: height .2s linear;
+}
+.timeline li { position: relative; padding-bottom: 40px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {                   /* a bolinha */
+  content: ""; position: absolute; left: -28px; top: 4px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--acc); z-index: 1;
+  transition: background .3s, transform .3s;
+}
+.timeline li:hover::before { background: var(--acc); transform: scale(1.25); }
+.timeline time { display: block; font: 15px Questrial, sans-serif; color: var(--acc); margin-bottom: 4px; }
+.timeline h3 { font-size: 22px; }
+.marco p { color: var(--mute); font-size: 15px; margin-top: 6px; max-width: 38em; }
+.marco img {
+  display: block; width: 100%; max-width: 460px; margin-top: 14px;
+  border-radius: 10px; border: 1px solid var(--line);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.marco img:hover { transform: scale(1.02); box-shadow: 0 14px 30px -20px rgb(11 21 51 / .45); }
+.fonte { display: inline-block; margin-top: 10px; font-size: 14px; }
+
+
 /* =====================================================================
    PARTE DINÂMICA (animações e efeitos)
    ---------------------------------------------------------------------
