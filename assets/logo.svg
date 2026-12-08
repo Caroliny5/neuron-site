@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 264 268" width="264" height="268">
+  <!-- Logo da Neuron (rede de 12 nós), redesenhada em vetor. Troque "#0b1533" para mudar a cor. -->
+  <g color="#0b1533">
+    <path d="M98 15L163 32M98 15L50 66M98 15L117 85M163 32L202 83M163 32L117 85M50 66L117 85M50 66L18 133M50 66L74 138M202 83L117 85M202 83L164 150M202 83L216 160M117 85L74 138M117 85L164 150M18 133L74 138M18 133L13 205M74 138L164 150M74 138L13 205M74 138L123 205M164 150L216 160M164 150L123 205M164 150L181 221M216 160L181 221M13 205L123 205M123 205L181 221" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <g fill="currentColor"><circle cx="98" cy="15" r="14.5"/><circle cx="163" cy="32" r="14.5"/><circle cx="50" cy="66" r="14.5"/><circle cx="202" cy="83" r="14.5"/><circle cx="117" cy="85" r="14.5"/><circle cx="18" cy="133" r="14.5"/><circle cx="74" cy="138" r="14.5"/><circle cx="164" cy="150" r="14.5"/><circle cx="216" cy="160" r="14.5"/><circle cx="13" cy="205" r="14.5"/><circle cx="123" cy="205" r="14.5"/><circle cx="181" cy="221" r="14.5"/></g>
+  </g>
+</svg>
