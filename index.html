@@ -51,7 +51,9 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>Neuron</a>
-    <nav aria-label="Seções">
+    <!-- Botão de menu: só aparece no celular -->
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <nav aria-label="Seções" id="menu">
       <a href="#sobre">Sobre</a>
       <a href="#eventos">Eventos</a>
       <a href="#conteudo">Conteúdo</a>
@@ -64,16 +66,37 @@
 
 <main id="inicio">
 
-  <!-- ================= SEÇÃO: ABERTURA ================= -->
+  <!-- ================= SEÇÃO: ABERTURA =================
+       O fundo com a rede animada é desenhado pelo js/main.js (não precisa mexer).
+       As palavras que trocam sozinhas ficam em data-palavras, separadas por "|". -->
+  <div class="hero-bg">
+  <canvas class="rede" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div>
+      <p class="kicker">Entidade estudantil · FEA-RP USP</p>
       <h1>Neuron: Data Science &amp; Artificial Intelligence</h1>
+      <p class="rotate" aria-live="off">Transformamos <span class="word" data-palavras="dados em decisões|curiosidade em projetos|estudantes em profissionais|perguntas em modelos">dados em decisões</span></p>
       <p class="lead">Entidade estudantil dedicada a formar mentes criativas e capazes de transformar dados em estratégias impactantes.</p>
       <p class="where"><span>FEA-RP</span><span>Universidade de São Paulo</span><span>Ribeirão Preto</span></p>
     </div>
     <div class="mark" role="img" aria-label="Logo da Neuron: rede de nós conectados">
       <svg viewBox="-16 -16 264 268" id="markSvg"><use href="#logo"/></svg>
     </div>
+  </div>
+  <a class="scroll-cue" href="#sobre" aria-label="Rolar para Sobre"></a>
+  </div>
+
+  <!-- ================= FAIXA DE TEMAS =================
+       Faixa que desliza com os temas da Neuron. Para mudar, edite os <li>.
+       (A lista aparece duas vezes para o movimento ficar contínuo:
+       mude as duas iguais.) -->
+  <div class="faixa" aria-label="Temas da Neuron">
+    <ul>
+      <li>Python</li><li>Machine Learning</li><li>Data Analytics</li><li>People Analytics</li><li>Quantum</li><li>Inteligência Artificial</li><li>Estatística</li><li>Visualização de dados</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Python</li><li>Machine Learning</li><li>Data Analytics</li><li>People Analytics</li><li>Quantum</li><li>Inteligência Artificial</li><li>Estatística</li><li>Visualização de dados</li>
+    </ul>
   </div>
 
 
@@ -218,7 +241,7 @@
   </div>
 </footer>
 
-<!-- Animação da logo (opcional: apague esta linha para desligar) -->
+<!-- Animações do site (opcional: apague esta linha para deixar o site parado) -->
 <script src="js/main.js"></script>
 </body>
 </html>

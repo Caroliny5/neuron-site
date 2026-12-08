@@ -123,6 +123,15 @@ Use códigos de cor no formato `#RRGGBB`. Pra escolher uma cor, pesquise "color 
 
 Para mudanças grandes, ao clicar em **Commit changes...** escolha **Create a new branch for this commit and start a pull request**. Assim outra pessoa revisa antes de a mudança ir pro ar. Depois de aprovado, clique em **Merge pull request**.
 
+## 12. Mudar as partes animadas
+
+- **Frases que trocam na abertura** ("Transformamos dados em decisões..."): em `index.html`, procure `data-palavras`. As frases ficam separadas por `|`.
+- **Faixa de temas que desliza** (Python, Machine Learning...): em `index.html`, procure `FAIXA DE TEMAS`. A lista aparece duas vezes; mude as duas iguais.
+- **Rede animada no fundo da abertura**: em `js/main.js`, ajuste `QUANTIDADE` (mais ou menos pontos) e `DISTANCIA` (alcance das linhas).
+- **Deixar o site parado:** em `index.html`, apague a linha `<script src="js/main.js"></script>` (perto do fim). O site continua funcionando, só sem movimento.
+
+Quem configurou o celular ou o computador para "reduzir movimento" já vê o site sem animações, automaticamente.
+
 ---
 
 ## Problemas comuns
