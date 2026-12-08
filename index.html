@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+  ==================================================================
+  SITE DA NEURON: Data Science & Artificial Intelligence (FEA-RP / USP)
+  ---------------------------------------------------------------------
+  Este é o arquivo principal. Todo o TEXTO do site está aqui.
+  - Cores, fontes e espaçamentos ficam em  css/style.css
+  - A animação da logo fica em               js/main.js
+  - Guia passo a passo de edição:            COMO-EDITAR.md
+
+  Cada seção começa com um comentário como este:  "SEÇÃO: NOME"
+  Para editar, procure (Ctrl+F) o nome da seção e troque o texto
+  entre as tags, sem apagar os sinais < >.
+  =====================================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Título que aparece na aba do navegador e no Google -->
+  <title>Neuron DS&amp;AI</title>
+  <meta name="description" content="Neuron: entidade estudantil de Data Science & Artificial Intelligence da FEA-RP, Universidade de São Paulo, Ribeirão Preto.">
+
+  <!-- Ícone da aba (a logo) -->
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <!-- Fontes do Google: Questrial (títulos) e Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Estilo do site -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Desenho da logo, reaproveitado no cabeçalho, na abertura e no rodapé.
+     Não precisa mexer aqui. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="-16 -16 264 268">
+    <path d="M98 15L163 32M98 15L50 66M98 15L117 85M163 32L202 83M163 32L117 85M50 66L117 85M50 66L18 133M50 66L74 138M202 83L117 85M202 83L164 150M202 83L216 160M117 85L74 138M117 85L164 150M18 133L74 138M18 133L13 205M74 138L164 150M74 138L13 205M74 138L123 205M164 150L216 160M164 150L123 205M164 150L181 221M216 160L181 221M13 205L123 205M123 205L181 221" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <g fill="currentColor"><circle cx="98" cy="15" r="14.5"/><circle cx="163" cy="32" r="14.5"/><circle cx="50" cy="66" r="14.5"/><circle cx="202" cy="83" r="14.5"/><circle cx="117" cy="85" r="14.5"/><circle cx="18" cy="133" r="14.5"/><circle cx="74" cy="138" r="14.5"/><circle cx="164" cy="150" r="14.5"/><circle cx="216" cy="160" r="14.5"/><circle cx="13" cy="205" r="14.5"/><circle cx="123" cy="205" r="14.5"/><circle cx="181" cy="221" r="14.5"/></g>
+  </symbol>
+</svg>
+
+
+<!-- ================= SEÇÃO: CABEÇALHO / MENU =================
+     Para adicionar um item ao menu, copie uma linha <a href="#...">
+     e aponte para o id de uma seção (ex.: #sobre). -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>Neuron</a>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#participe">Participe</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="inicio">
+
+  <!-- ================= SEÇÃO: ABERTURA ================= -->
+  <div class="wrap hero">
+    <div>
+      <h1>Neuron: Data Science &amp; Artificial Intelligence</h1>
+      <p class="lead">Entidade estudantil dedicada a formar mentes criativas e capazes de transformar dados em estratégias impactantes.</p>
+      <p class="where"><span>FEA-RP</span><span>Universidade de São Paulo</span><span>Ribeirão Preto</span></p>
+    </div>
+    <div class="mark" role="img" aria-label="Logo da Neuron: rede de nós conectados">
+      <svg viewBox="-16 -16 264 268" id="markSvg"><use href="#logo"/></svg>
+    </div>
+  </div>
+
+
+  <!-- ================= SEÇÃO: SOBRE =================
+       Cada parágrafo fica entre <p> e </p>. -->
+  <section id="sobre">
+    <div class="wrap row">
+      <h2>Sobre</h2>
+      <div class="body">
+        <p>Somos da FEA-RP, a Faculdade de Economia, Administração e Contabilidade da USP de Ribeirão Preto. Nossa essência é impulsionar o uso da ciência de dados e da inteligência artificial para resolver desafios reais e projetar o futuro.</p>
+        <p>Acreditamos que o poder dos dados está em conectar insights a ações. Desenvolvemos projetos que vão de análises preditivas a soluções de aprendizado de máquina, aproximando nossos membros das necessidades de empresas que querem estar na vanguarda tecnológica.</p>
+        <p>A equipe reúne estudantes de Administração, Economia, Ciências Contábeis e de muitos outros cursos da USP, unidos pela vontade de se preparar para o mercado de dados e IA.</p>
+
+        <!-- Áreas da entidade: uma linha <li> por área -->
+        <ul class="areas" aria-label="Áreas da Neuron">
+          <li><span>Área</span>Conteúdos</li>
+          <li><span>Área</span>Data Analytics</li>
+          <li><span>Área</span>People Analytics</li>
+          <li><span>Área</span>Quantum</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= SEÇÃO: EVENTOS =================
+       Cada evento é um bloco <li> ... </li>. Para adicionar um evento,
+       copie o MODELO abaixo, cole no topo da lista e troque os textos.
+       datetime="AAAA-MM-DD" é a data em formato de máquina; o texto
+       entre <time> e </time> é o que aparece no site.
+
+       MODELO:
+       <li>
+         <time datetime="2027-03-15">15 mar</time>
+         <div>
+           <h3>Nome do evento</h3>
+           <p>Descrição curta, local e horário.</p>
+         </div>
+       </li>
+  -->
+  <section id="eventos">
+    <div class="wrap row">
+      <h2>Eventos em 2026</h2>
+      <ul class="ev">
+        <li>
+          <time datetime="2026-11-27">27 nov</time>
+          <div>
+            <h3>O futuro do mercado de trabalho</h3>
+            <p>Conversa com Halef Soler sobre as transformações do mercado e como se preparar para os próximos anos. Sala 3, FEARP, bloco B2.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11">nov</time>
+          <div>
+            <h3>Conheça a HiGen</h3>
+            <p>Plataforma brasileira que funciona como agente de carreira com auxílio de inteligência artificial.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-10">out</time>
+          <div>
+            <h3>ADW 2026</h3>
+            <p>Uma semana inteira de palestras, competição no Datathon, sorteios e networking. Entre os nomes, Núbia Ventura, pesquisadora de pós-doutorado no ICMC-USP, sobre IA e governança judicial.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026">2026</time>
+          <div>
+            <h3>Intensivão de Python</h3>
+            <p>Curso rápido de Python oferecido pela Neuron.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ================= SEÇÃO: CONTEÚDO (NEURON TIPS) =================
+       Cada cartão é um link <a class="post">. Para adicionar um post,
+       copie o MODELO, cole no topo e troque o link e os textos.
+
+       MODELO:
+       <a class="post" href="LINK-DO-POST">
+         <small>Instagram · mês ano</small>
+         <b>Título do post</b>
+       </a>
+  -->
+  <section id="conteudo">
+    <div class="wrap row">
+      <h2>Neuron Tips</h2>
+      <div>
+        <div class="posts">
+          <a class="post" href="https://www.instagram.com/neurondsai/p/DgQF5_OkcKb/">
+            <small>Instagram · nov 2026</small>
+            <b>Mudanças que a IA está trazendo no mercado de trabalho</b>
+          </a>
+          <a class="post" href="https://www.instagram.com/neurondsai/p/Dfpbi6VEQG9/">
+            <small>Instagram · nov 2026</small>
+            <b>3 sites para aprender a programar jogando</b>
+          </a>
+        </div>
+        <p class="more">Mais conteúdos no <a href="https://www.instagram.com/neurondsai/">Instagram</a> e no <a href="https://medium.com/neurondsai">Medium</a>.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= SEÇÃO: PARTICIPE ================= -->
+  <section id="participe">
+    <div class="wrap row">
+      <h2>Participe</h2>
+      <div class="body">
+        <p>A Neuron recebe estudantes de qualquer curso da USP. O processo seletivo é divulgado no início do ano pelo Instagram, junto com o Open Neuron, um encontro aberto para conhecer a entidade.</p>
+        <p class="more"><a href="https://www.instagram.com/neurondsai/">Acompanhe pelo @neurondsai</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= SEÇÃO: CONTATO =================
+       Para trocar um contato, mude o link (href="...") e o texto. -->
+  <section id="contato">
+    <div class="wrap row">
+      <h2>Contato</h2>
+      <ul class="contacts">
+        <li><span>E-mail</span><a href="mailto:neuron.dsai@gmail.com">neuron.dsai@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/neurondsai/">@neurondsai</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/company/neuron-usp">linkedin.com/company/neuron-usp</a></li>
+        <li><span>Medium</span><a href="https://medium.com/neurondsai">medium.com/neurondsai</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ================= SEÇÃO: RODAPÉ ================= -->
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Neuron DS&amp;AI</span>
+    <span>Universidade de São Paulo, campus Ribeirão Preto</span>
+  </div>
+</footer>
+
+<!-- Animação da logo (opcional: apague esta linha para desligar) -->
+<script src="js/main.js"></script>
+</body>
+</html>
